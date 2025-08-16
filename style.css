@@ -1,0 +1,122 @@
+/* Fuentes y estilos base */
+body {
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+    background: linear-gradient(#ffdde1, #ee9ca7);
+    color: rgb(73, 16, 16);
+    text-align: center;
+}
+
+/* Mensajes */
+#mensajeInicial, #mensajeFinal {
+    position: absolute;
+    width: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    padding: 20px;
+    transition: opacity 1s ease;
+    z-index: 10;
+}
+
+#mensajeInicial {
+    top: 15%;
+    font-size: 1.5rem;
+}
+
+#mensajeFinal {
+    top: 40%;
+    font-size: 2rem;
+    opacity: 0;
+}
+
+/* Botón */
+#botonDetalle {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff6b81;
+    color: white;
+    transition: transform 0.3s;
+}
+
+#botonDetalle:hover {
+    transform: scale(1.05);
+}
+
+/* Contenedor de fotos */
+#fotosContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.foto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: all 1s ease;
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: cover;
+}
+
+.corazon {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgb(245, 167, 180);
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: caer 5s linear infinite;
+}
+
+/* Animación de caída */
+@keyframes caer {
+    0% {transform: translateY(0) translateX(0);}
+    100% {transform: translateY(100vh) translateX(50px);}
+}
+
+/* Media queries para celulares */
+@media (max-width: 600px) {
+    #mensajeInicial {
+        top: 10%;
+        font-size: 1.2rem;
+    }
+    #mensajeFinal {
+        top: 35%;
+        font-size: 1.5rem;
+    }
+    #botonDetalle {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    .foto {
+        max-width: 80%;
+        max-height: 80%;
+    }
+    .corazon {
+        width: 8px;
+        height: 8px;
+    }
+}
+#fotosContainer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #4b3737, #ecb0b8);
+    z-index: 0; /* detrás de las fotos y corazones */
+}
